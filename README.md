@@ -1,72 +1,85 @@
-# NativeUICompat (Source Code)
+# NativeUICompat
 
-NativeUICompat is a modern, lightweight, and fully open-source menu framework created for **ScriptHookVDotNet 3**.  
-It is designed to replace the outdated NativeUI library with a cleaner, simpler, and more stable codebase that works reliably with the current versions of SHVDN3.
+The classic NativeUI menus for GTA V, rewritten from scratch for **ScriptHookVDotNet 3**.
 
-This repository contains the full **source code** for the NativeUICompat library.
+It keeps the names and methods of NativeUI (`UIMenu`, `MenuPool`, `UIMenuListItem`...), so the source of an old mod can usually be updated by changing the reference and recompiling.
 
----
+![Main menu of the example](images/1-main-menu.jpg)
 
-## 📚 Features
-- Simple and modular menu system  
-- Menu items:  
-  - List items  
-  - Checkbox items  
-  - Separator items  
-- Keyboard/controller input support  
-- Customizable title bar  
-- Lightweight rendering  
-- Zero dependencies aside from SHVDN3  
-- 100% open source and free to use in any SHVDN3 mod
+## For players
 
----
+1. Install [ScriptHookV](http://www.dev-c.com/gtav/scripthookv/) and ScriptHookVDotNet 3.
+2. Copy `NativeUICompat.dll` to the `scripts` folder of the game.
 
-## ⚙️ Build Requirements
-To build the DLL yourself, you need:
+By itself it does nothing: it is used by other mods. Mods that were already compiled for the old `NativeUI.dll` still need that file.
 
-### ✔ Visual Studio 2022 Community (recommended)  
-Workload needed:  
-- **.NET desktop development**
+## For modders
 
-### ✔ .NET Framework 4.8 Developer Pack
+```csharp
+using System;
+using System.Windows.Forms;
+using GTA;
+using NativeUI;
 
-### ✔ ScriptHookVDotNet 3 (Stable or Nightly)  
-Place the SHVDN3 DLLs inside:
-NativeUICompat\Dependencies\
+public class MyMod : Script
+{
+    private readonly MenuPool pool = new MenuPool();
 
-Required files:
-- `ScriptHookVDotNet3.dll`
+    public MyMod()
+    {
+        var menu = new UIMenu("My mod", "OPTIONS");
+        pool.Add(menu);
 
----
+        var god = new UIMenuCheckboxItem("Invincible", false, "Nothing can hurt you.");
+        god.CheckboxEvent += (item, on) => Game.Player.IsInvincible = on;
+        menu.AddItem(god);
 
-## 🛠 Building the Project
-1. Open `NativeUICompat.sln` in Visual Studio.  
-2. Set the configuration to:  
-   Release | x64
-3. Build the solution.  
-4. The compiled DLL will appear in:
-NativeUICompat\bin\x64\Release\NativeUICompat.dll
+        UIMenu more = pool.AddSubMenu(menu, "More options");
+        more.AddItem(new UIMenuListItem("Weather", new[] { "Clear", "Rain" }));
 
----
+        Tick += (sender, e) => pool.ProcessMenus();
+        KeyDown += (sender, e) =>
+        {
+            if (e.KeyCode == Keys.F5 && !pool.IsAnyMenuOpen())
+                menu.Visible = true;
+        };
+    }
+}
+```
 
-## 🤝 Contributing
-Contributions are welcome!  
-You can submit:
-- Bug fixes  
-- Improvements  
-- New item types  
-- Rendering enhancements  
-- Documentation improvements  
+A bigger example, with every feature and options that really work, is in [examples/MenuExample](examples/MenuExample/MenuExample.cs).
 
-Please open a pull request on GitHub.
+- [Getting started, and how to move a mod from NativeUI](docs/GETTING_STARTED.md)
+- [API reference](docs/API_REFERENCE.md)
+- [Changelog](docs/CHANGELOG.md)
 
----
+## What it has
 
-## 📄 License
-This project is licensed under the **MIT License**, allowing free use in any mod—open or closed source.
+- Items: normal, checkbox, list, dynamic list, slider, coloured and separator.
+- Submenus, badges, labels on the right, long descriptions and custom banners (game textures, colours or image files).
+- Keyboard, gamepad and mouse. Holding a key repeats it, faster after a while.
+- Hints of the keys at the bottom of the screen.
+- Timer bars and big messages.
+- Respects the safe zone and works with any aspect ratio, ultrawide included.
 
----
+| | |
+|---|---|
+| ![Item types](images/2-item-types.jpg) | ![Badges](images/3-badges.jpg) |
+| ![Messages and timer bars](images/4-messages.jpg) | ![Banner and width](images/5-appearance.jpg) |
 
-## ⭐ Support the Project
-If this project helped you, consider giving the repository a ⭐ on GitHub.  
-Every star helps keep the project alive and visible!
+The pause menu of NativeUI (`TabView`) is not included.
+
+## Building
+
+You need the .NET SDK 8 or newer; everything else is downloaded automatically.
+
+```
+dotnet build -c Release
+tests/NativeUICompat.Tests/bin/Release/net48/NativeUICompat.Tests.exe
+```
+
+The tests run without the game. Give the program a folder and it will also save pictures of some menus there.
+
+## License
+
+MIT. NativeUI was created by [Guad](https://github.com/Guad/NativeUI).

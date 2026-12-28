@@ -1,48 +1,31 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
-	<PropertyGroup>
-		<TargetFramework>net48</TargetFramework>
-		<OutputType>Library</OutputType>
-		<AssemblyName>NativeUICompat</AssemblyName>
-		<RootNamespace>NativeUICompat</RootNamespace>
-		<GenerateAssemblyInfo>false</GenerateAssemblyInfo>
-		<LangVersion>7.3</LangVersion>
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <AssemblyName>NativeUICompat</AssemblyName>
+    <RootNamespace>NativeUI</RootNamespace>
+    <LangVersion>7.3</LangVersion>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <Version>2.0.0</Version>
+    <Authors>Klaw</Authors>
+    <Product>NativeUICompat</Product>
+    <Description>The classic NativeUI menus, rewritten for ScriptHookVDotNet 3.</Description>
+    <Copyright>Copyright (c) 2025-2026 Klaw. Based on the NativeUI API, copyright (c) 2016 Guad.</Copyright>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageProjectUrl>https://github.com/LINXKLAWYT/NativeUICompat</PackageProjectUrl>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <NoWarn>CS1591</NoWarn>
+    <DebugType>none</DebugType>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
 
-		<PlatformTarget>x64</PlatformTarget>
-		<Prefer32Bit>false</Prefer32Bit>
-		<Platforms>x64</Platforms>
-		<EnableDefaultCompileItems>false</EnableDefaultCompileItems>
-	</PropertyGroup>
-
-	<ItemGroup>
-		<!-- Core -->
-		<Compile Include="Core\Menu.cs" />
-		<Compile Include="Core\MenuItem.cs" />
-		<Compile Include="Core\CheckboxItem.cs" />
-		<Compile Include="Core\SeparatorItem.cs" />
-		<Compile Include="Core\ListItem.cs" />
-
-		<!-- Rendering -->
-		<Compile Include="Rendering\MenuRenderer.cs" />
-		<Compile Include="Rendering\MenuInputHandler.cs" />
-
-		<!-- Menu -->
-		<Compile Include="Menu\TitleBar.cs" />
-
-		<!-- Main logic -->
-		<Compile Include="MenuController.cs" />
-		<Compile Include="NativeUICompat.cs" />
-
-		<None Include="README.txt" />
-	</ItemGroup>
-
-	<ItemGroup>
-
-		<Reference Include="ScriptHookVDotNet3">
-		  <HintPath>bin\x64\ScriptHookVDotNet3.dll</HintPath>
-		</Reference>
-
-		<Reference Include="System.Drawing" />
-	</ItemGroup>
+  <ItemGroup>
+    <!-- Only needed to compile: the player already has it. -->
+    <PackageReference Include="ScriptHookVDotNet3" Version="3.6.0" ExcludeAssets="runtime" PrivateAssets="all" />
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+    <Reference Include="System.Windows.Forms" />
+    <InternalsVisibleTo Include="NativeUICompat.Tests" />
+  </ItemGroup>
 
 </Project>

@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.0.1 (2026-12-28)
+
+- The phone no longer reacts to the keys used in an open menu: Enter could answer a call.
+- A long subtitle is shortened instead of covering the counter.
+
 ## 2.0.0 (2026-12-28)
 
 Rewritten from scratch. Version 1 could not be used by other mods: its controller was private, items could not be selected or changed, there were no events and the menu was drawn as a subtitle.

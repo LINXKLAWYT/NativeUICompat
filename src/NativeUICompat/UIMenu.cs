@@ -703,16 +703,25 @@ namespace NativeUI
             if (string.IsNullOrWhiteSpace(Subtitle.Caption))
                 return;
             g.Rect(x, y + BannerHeight, width, SubtitleHeight, Color.Black);
-            DrawHeaderText(g, Subtitle, x, y);
+            string counter = "";
             if (MenuItems.Count > _maxItems)
             {
                 int total = MenuItems.Count(i => i.Selectable), current = MenuItems.Take(_index + 1).Count(i => i.Selectable);
-                g.Text(CounterPretext + current + " / " + total, x + width - 6f, y + 110f, Font.ChaletLondon, 0.35f, Color.WhiteSmoke, UIResText.Alignment.Right, false, false, 0);
+                counter = CounterPretext + current + " / " + total;
+                g.Text(counter, x + width - 6f, y + 110f, Font.ChaletLondon, 0.35f, Color.WhiteSmoke, UIResText.Alignment.Right, false, false, 0);
             }
+            // A long subtitle must not cover the counter or leave the bar.
+            string caption = Subtitle.Caption;
+            if (Subtitle.TextAlignment == UIResText.Alignment.Left)
+            {
+                float room = width - Subtitle.Position.X - 8f - (counter.Length > 0 ? g.TextWidth(counter, Font.ChaletLondon, 0.35f) + 12f : 0f);
+                caption = TextTools.Fit(caption, Subtitle.Font, Subtitle.Scale, room);
+            }
+            DrawHeaderText(g, Subtitle, x, y, caption);
         }
 
-        private static void DrawHeaderText(IBackend g, UIResText t, float x, float y) =>
-            g.Text(t.Caption, x + t.Position.X, y + t.Position.Y, t.Font, t.Scale, t.Color, t.TextAlignment, t.DropShadow, t.Outline, t.Wrap);
+        private static void DrawHeaderText(IBackend g, UIResText t, float x, float y, string caption = null) =>
+            g.Text(caption ?? t.Caption, x + t.Position.X, y + t.Position.Y, t.Font, t.Scale, t.Color, t.TextAlignment, t.DropShadow, t.Outline, t.Wrap);
 
         private void DrawDescription(IBackend g, float x, float y, float width)
         {

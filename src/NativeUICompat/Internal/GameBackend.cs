@@ -183,7 +183,7 @@ namespace NativeUI.Internal
         public bool Pressed(Control control) => Function.Call<bool>(Hash.IS_DISABLED_CONTROL_PRESSED, 2, (int)control);
         public void DisableControls() => Controls.Toggle(false);
 
-        public void BlockPhone() => Function.Call(Hash.DISABLE_CONTROL_ACTION, 0, (int)Control.Phone, true);
+        public void BlockPhone() => Controls.BlockPhone();
 
         public void ShowCursor()
         {

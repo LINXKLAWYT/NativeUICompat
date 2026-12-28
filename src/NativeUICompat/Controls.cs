@@ -33,6 +33,18 @@ namespace NativeUI
             Function.Call(Hash.DISABLE_ALL_CONTROL_ACTIONS, 0);
             foreach (Control control in Internal.Backend.Current.UsingGamepad ? Gamepad : Keyboard)
                 Function.Call(Hash.ENABLE_CONTROL_ACTION, 0, (int)control, true);
+            BlockPhone();
+        }
+
+        /// <summary>
+        /// The phone reads its keys from the frontend group (2), not from the player one: without this,
+        /// choosing an item during a call would also answer it.
+        /// </summary>
+        internal static void BlockPhone()
+        {
+            Function.Call(Hash.DISABLE_CONTROL_ACTION, 0, (int)Control.Phone, true);
+            for (int control = (int)Control.Phone; control <= (int)Control.PhoneScrollBackward; control = control == (int)Control.Phone ? (int)Control.PhoneUp : control + 1)
+                Function.Call(Hash.DISABLE_CONTROL_ACTION, 2, control, true);
         }
     }
 }

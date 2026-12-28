@@ -77,6 +77,8 @@ internal static class Program
             Check(m.CurrentSelection == 24, "up from the first goes to the last");
             Check(_game.Texts.Contains("Item 24") && _game.Texts.Contains("Item 15") && !_game.Texts.Contains("Item 14"), "last page visible");
             Check(_game.Texts.Contains("25 / 25"), "counter");
+            string subtitle = m.Subtitle.Caption; m.Subtitle.Caption = "A very long subtitle that would cover the counter of the list"; Frame(pool);
+            Check(_game.Texts.Any(t => t.StartsWith("A very long") && t.EndsWith("...")) && _game.Texts.Contains("25 / 25"), "long subtitle"); m.Subtitle.Caption = subtitle; Frame(pool);
             Tap(pool, Control.PhoneDown);
             Check(m.CurrentSelection == 0 && _game.Texts.Contains("Item 0"), "down from the last goes to the first");
             Check(seen.SequenceEqual(new[] { 24, 0 }), "one event per change");
